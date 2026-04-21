@@ -1,0 +1,110 @@
+@font-face {
+  font-family: "Rosemary";
+  src: url("./fonts/brownrosemary.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Playfair";
+  src: url("./fonts/Desktop-fonts/static/Playfair-Display-Full-Version/") format("truetype");
+}
+
+/* ================= GLOBAL APP STYLE ================= */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  padding: 20px;
+}
+
+/* Optional container feel (if you add wrapper div) */
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(30, 41, 59, 0.6);
+  padding: 20px;
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+/* ================= HEADINGS ================= */
+
+h2 {
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+/* ================= INPUTS ================= */
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+input,
+select,
+button {
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+/* file + text + select */
+input[type="file"],
+input[type="text"],
+select {
+  width: 250px;
+  background: #1e293b;
+  color: white;
+}
+
+/* sliders */
+input[type="range"] {
+  width: 250px;
+}
+
+/* color picker */
+input[type="color"] {
+  width: 60px;
+  height: 35px;
+  padding: 0;
+  border-radius: 6px;
+  border: none;
+}
+
+/* ================= BUTTONS ================= */
+
+button {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: #0ea5e9;
+  transform: scale(1.05);
+}
+
+/* ================= CANVAS ================= */
+
+canvas {
+  border: 2px solid #334155;
+  margin-top: 15px;
+  cursor: grab;
+  border-radius: 12px;
+  background: white;
+
+  /* 🔥 mobile drag fix */
+  touch-action: none;
+  max-width: 100%;
+}

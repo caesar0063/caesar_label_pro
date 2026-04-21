@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Label Tool Pro</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+<body>
+ <div class="container">   
+
+<h2>🔥 Caesar Label Pro</h2>    
+
+<h2>Upload Image</h2>
+<input type="file" id="upload">
+
+<br><br>
+
+<label>Upload Logo:</label>
+<input type="file" id="logoUpload">
+
+<br><br>
+
+<label>Opacity:</label>
+<input type="range" id="opacity" min="0" max="1" step="0.1" value="1">
+
+<br><br>
+
+<label>Font:</label>
+<select id="font">
+  <option value="Arial">Arial</option>
+  <option value="Poppins">Poppins</option>
+  <option value="Courier New">Courier New</option>
+  <option value="Georgia">Georgia</option>
+  <option value="Rosemary">Rosemary</option>
+  <option value="Playfair">Playfair</option>
+</select>
+
+<br><br>
+
+<label>Text Color:</label>
+<input type="color" id="color" value="#ffffff">
+
+<br><br>
+
+<label>Watermark Text:</label>
+<input type="text" id="text" value="P ENERGY ENTERPRISE">
+
+<br><br>
+
+<label>Text Size:</label>
+<input type="range" id="size" min="20" max="120" value="40">
+
+<br><br>
+
+<label>Logo Size:</label>
+<input type="range" id="logoSize" min="20" max="200" value="80">
+
+<br><br>
+
+<canvas id="canvas"></canvas>
+
+<br><br>
+
+<button onclick="downloadImage()">Download</button>
+<button onclick="removeImage()">Remove Image</button>
+
+<script src="script.js"></script>
+</div>
+</body>
+</html>
