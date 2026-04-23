@@ -3,11 +3,12 @@ const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
 let logo = new Image();
+let logoLoaded = false;
 let img = new Image();
 
 let logoX = 50;
 let logoY = 120;
-let logoSize = 80;
+let logoSize = 150;
 
 let textX = 50;
 let textY = 80;
@@ -27,12 +28,22 @@ img.onload = () => {
   draw();
 };
 
+logo.src = "./assets/logo.png";
+
+logo.onload = () => {
+  logoLoaded = true;
+  draw();
+};
+
 // ================= LOGO =================
 document.getElementById("logoUpload").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
   logo.src = URL.createObjectURL(file);
-  logo.onload = draw;
+  logo.onload = () => {
+    logoLoaded = true;
+    draw();
+  };
 });
 
 // ================= DRAW =================
@@ -43,24 +54,25 @@ function draw() {
     ctx.drawImage(img, 0, 0);
   }
 
-  const opacity = document.getElementById("opacity").value;
+  const textOpacity = document.getElementById("textOpacity").value;
+  const logoOpacity = document.getElementById("logoOpacity").value;
   const font = document.getElementById("font").value;
   const color = document.getElementById("color").value;
   const text = document.getElementById("text").value;
   const size = document.getElementById("size").value;
 
-  ctx.globalAlpha = opacity;
-
-  // Logo
-  if (logo.src) {
+  // ================= LOGO =================
+  if (logoLoaded) {
+    ctx.globalAlpha = logoOpacity;
     ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
   }
 
-  // Text style
+  // ================= TEXT =================
+  ctx.globalAlpha = textOpacity;
+
   ctx.font = "bold " + size + "px " + font;
   ctx.fillStyle = color;
 
-  // Outline
   ctx.strokeStyle = "black";
   ctx.lineWidth = 2;
 
@@ -83,9 +95,13 @@ document.getElementById("logoSize").addEventListener("input", (e) => {
 // ================= HELPERS =================
 function getPos(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
+
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+
   return {
-    x: clientX - rect.left,
-    y: clientY - rect.top
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
   };
 }
 
@@ -179,17 +195,17 @@ function downloadImage() {
 function removeImage() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  canvas.width = 0;
-  canvas.height = 0;
+  canvas.width = 500;
+  canvas.height = 500;
 
   img.src = "";
-  logo.src = "";
 
   document.getElementById("upload").value = "";
-  document.getElementById("logoUpload").value = "";
 
   textX = 50;
   textY = 80;
-  logoX = 50;
-  logoY = 120;
 }
+
+window.onload = () => {
+  draw();
+};
